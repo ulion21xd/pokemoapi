@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokedex AJAX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero__content">
+        <p class="eyebrow">PokeAPI + AJAX</p>
+        <h1>Explora Pokemon desde una interfaz dinamica</h1>
+        <p class="hero__text">
+          Busca por nombre o numero, revisa tipos, estadisticas, habilidades y compara rapidamente la informacion publicada por la API.
+        </p>
+      </div>
+
+      <form class="search-panel" id="searchForm">
+        <label for="pokemonInput">Pokemon</label>
+        <div class="search-panel__row">
+          <input id="pokemonInput" type="text" placeholder="Ej: pikachu, charizard, 25" autocomplete="off">
+          <button type="submit">Buscar</button>
+        </div>
+        <p class="search-panel__hint">Tambien puedes elegir uno de los destacados de abajo.</p>
+      </form>
+    </section>
+
+    <section class="dashboard" aria-live="polite">
+      <aside class="featured">
+        <div class="section-title">
+          <p class="eyebrow">Destacados</p>
+          <h2>Accesos rapidos</h2>
+        </div>
+        <div class="featured__grid" id="featuredList"></div>
+      </aside>
+
+      <section class="pokemon-card" id="pokemonCard">
+        <div class="empty-state">
+          <span class="empty-state__badge">?</span>
+          <h2>Selecciona un Pokemon</h2>
+          <p>Los datos se cargaran aqui usando una peticion AJAX a PokeAPI.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="featuredTemplate">
+    <button class="featured-item" type="button">
+      <img src="" alt="">
+      <span></span>
+    </button>
+  </template>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
